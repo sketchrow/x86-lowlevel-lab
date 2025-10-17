@@ -1,0 +1,18 @@
+; Simple 16-bit boot sector: Hello World
+BITS 16
+ORG 0x7C00
+
+mov si, msg
+.print:
+  lodsb
+  or al, al
+  jz .halt
+  mov ah, 0x0E
+  int 0x10
+  jmp .print
+.halt:
+  hlt
+
+msg db "Hello from x86 bootloader!",0
+times 510-($-$$) db 0
+dw 0xAA55
