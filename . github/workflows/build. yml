@@ -1,0 +1,21 @@
+name: Build Bootloader
+on:
+  push:
+    paths:
+      - "examples/boot/**.asm"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install NASM
+        run: sudo apt-get update && sudo apt-get install -y nasm
+      - name: Build Bootloader
+        run: |
+          mkdir -p build
+          nasm -f bin examples/boot/hello.asm -o build/boot.bin
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: boot-binary
+          path: build/boot.bin
