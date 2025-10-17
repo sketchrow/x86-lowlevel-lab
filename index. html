@@ -1,30 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>x86 Low-Level Lab</title>
-<style>
-body { background: #0a0a0a; color: #0f0; font-family: monospace; padding: 1em; }
-textarea { width: 100%; height: 300px; background: #111; color: #0f0; }
-button { margin-top: 1em; padding: 0.5em 1em; }
-iframe { width: 100%; height: 300px; border: 1px solid #0f0; margin-top: 1em; }
-</style>
-</head>
-<body>
-<h2>x86 Bootloader Playground</h2>
-<p>Edit kode bootloader di bawah lalu jalankan di emulator!</p>
-<textarea id="code">; Ketik atau paste kode bootloader di sini...</textarea>
-<br>
-<button onclick="run()">Run in Emulator</button>
-<iframe id="emu" src="https://copy.sh/v86/?profile=bootloader" title="v86 Emulator"></iframe>
+# 🧠 x86 Low-Level Lab
+Belajar dasar **assembly dan bootloader** di arsitektur x86.
 
-<script>
-function run(){
-  const code = document.getElementById('code').value;
-  const blob = new Blob([code], {type: "text/plain"});
-  const url = URL.createObjectURL(blob);
-  document.getElementById('emu').src = `https://copy.sh/v86/?profile=bootloader&code=${encodeURIComponent(code)}`;
-}
-</script>
-</body>
-</html>
+## 📘 Konsep Utama
+- **BIOS → Bootloader → Kernel**
+  Seperti urutan pagi hari:
+  - BIOS = jam weker (bangunkan komputer)
+  - Bootloader = orang yang menyiapkan sarapan (muat OS)
+  - Kernel = otak yang mengatur segalanya
+
+## ⚙️ Register & Stack (Analogi)
+- Register: “kantong kecil di tangan CPU” untuk data cepat.
+- Stack: “tumpukan piring” — terakhir ditaruh, pertama diambil.
+- Interrupt: “telepon mendadak dari luar” — CPU menghentikan pekerjaan sebentar.
+
+## 🚀 Coba Bootloader di Browser
+1. Buka: https://<username>.github.io/x86-lowlevel-lab/
+2. Paste isi `examples/boot/hello.asm`
+3. Tekan **Run in Emulator**
+
+## 💡 Hidden Secrets (Bug Bounty Pemula)
+1. **Buffer Overflow:** seperti menulis lebih banyak huruf di kotak kecil.
+2. **Interrupt Hooking:** ubah alur `int` untuk kendali tersembunyi.
+3. **Stack Pivoting:** ganti alamat stack agar eksekusi loncat ke kode kita.
+
+## 📚 Langkah Lanjut
+- Tambahkan contoh lain di `examples/`
+- Buat diagram dengan draw.io lalu simpan di `diagrams/`
+- Coba ubah teks & jalankan di emulator!
